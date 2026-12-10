@@ -1,0 +1,274 @@
+[
+  {
+    "dataset": "billboard_hot100_us.csv",
+    "column": "wks_at_no1",
+    "nulls_before": 356589,
+    "nulls_after": 0,
+    "method": "Post-normalization deterministic cumulative count per canonical_track_id where current_week == 1 (0 otherwise)",
+    "reason": "Raw column was 99.997% empty (only 11 rows populated in Sep-Dec 2026); verified 11/11 exact match after normalization."
+  },
+  {
+    "dataset": "billboard_hot100_us.csv",
+    "column": "last_week",
+    "nulls_before": 32460,
+    "nulls_after": 0,
+    "method": "Fill NaN with 0 (int64) + explicit boolean flags last_week_imputed & is_debut_or_reentry (NaN or 0)",
+    "reason": "Prevents last_week == 0 from ever being treated as rank #0 in weekly rank-change calculations."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "cdr_genre",
+    "nulls_before": 88,
+    "nulls_after": 0,
+    "method": "Fill missing with 'Unknown' + flag cdr_genre_imputed",
+    "reason": "Avoids injecting Discogs multi-label density (45%) into cdr_genre (3.8%) only in 2020-2025; harmonized genres live in primary_macro_genre."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "discogs_genre",
+    "nulls_before": 16,
+    "nulls_after": 0,
+    "method": "Fill missing with 'Unknown' + flag discogs_genre_imputed",
+    "reason": "Avoids injecting Discogs multi-label density (45%) into cdr_genre (3.8%) only in 2020-2025; harmonized genres live in primary_macro_genre."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "cdr_style",
+    "nulls_before": 88,
+    "nulls_after": 0,
+    "method": "Fill missing with 'Unknown'",
+    "reason": "Avoids injecting Discogs multi-label density (45%) into cdr_genre (3.8%) only in 2020-2025; harmonized genres live in primary_macro_genre."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "discogs_style",
+    "nulls_before": 94,
+    "nulls_after": 0,
+    "method": "Fill missing with 'Unknown'",
+    "reason": "Avoids injecting Discogs multi-label density (45%) into cdr_genre (3.8%) only in 2020-2025; harmonized genres live in primary_macro_genre."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "bpm",
+    "nulls_before": 2,
+    "nulls_after": 0,
+    "method": "Imputed with same-(primary_macro_genre, decade) median + flag audio_features_imputed",
+    "reason": "Only 2 songs (1989 Rock, 1998 Funk/Soul) lack audio features; preserves era and genre distributions."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "energy",
+    "nulls_before": 2,
+    "nulls_after": 0,
+    "method": "Imputed with same-(primary_macro_genre, decade) median + flag audio_features_imputed",
+    "reason": "Only 2 songs (1989 Rock, 1998 Funk/Soul) lack audio features; preserves era and genre distributions."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "danceability",
+    "nulls_before": 2,
+    "nulls_after": 0,
+    "method": "Imputed with same-(primary_macro_genre, decade) median + flag audio_features_imputed",
+    "reason": "Only 2 songs (1989 Rock, 1998 Funk/Soul) lack audio features; preserves era and genre distributions."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "happiness",
+    "nulls_before": 2,
+    "nulls_after": 0,
+    "method": "Imputed with same-(primary_macro_genre, decade) median + flag audio_features_imputed",
+    "reason": "Only 2 songs (1989 Rock, 1998 Funk/Soul) lack audio features; preserves era and genre distributions."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "loudness_d_b",
+    "nulls_before": 2,
+    "nulls_after": 0,
+    "method": "Imputed with same-(primary_macro_genre, decade) median + flag audio_features_imputed",
+    "reason": "Only 2 songs (1989 Rock, 1998 Funk/Soul) lack audio features; preserves era and genre distributions."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "acousticness",
+    "nulls_before": 2,
+    "nulls_after": 0,
+    "method": "Imputed with same-(primary_macro_genre, decade) median + flag audio_features_imputed",
+    "reason": "Only 2 songs (1989 Rock, 1998 Funk/Soul) lack audio features; preserves era and genre distributions."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "front_person_age",
+    "nulls_before": 22,
+    "nulls_after": 0,
+    "method": "Imputed with decade median + flag front_person_age_imputed",
+    "reason": "Continuous numeric variable; decade median preserves historical age distribution."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "artist_black",
+    "nulls_before": 63,
+    "nulls_after": 0,
+    "method": "Converted to explicit categorical strings (Codebook: 0=No, 1=Yes, 2=Mixed, NaN=Unknown)",
+    "reason": "Eliminates the numeric -1 sentinel trap so accidental means or OLS regressions can never be silently corrupted."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "producer_white",
+    "nulls_before": 4,
+    "nulls_after": 0,
+    "method": "Converted to explicit categorical strings (Codebook: 0=No, 1=Yes, 2=Mixed, NaN=Unknown)",
+    "reason": "Eliminates the numeric -1 sentinel trap so accidental means or OLS regressions can never be silently corrupted."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "songwriter_white",
+    "nulls_before": 2,
+    "nulls_after": 0,
+    "method": "Converted to explicit categorical strings (Codebook: 0=No, 1=Yes, 2=Mixed, NaN=Unknown)",
+    "reason": "Eliminates the numeric -1 sentinel trap so accidental means or OLS regressions can never be silently corrupted."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "producer_male",
+    "nulls_before": 4,
+    "nulls_after": 0,
+    "method": "Converted to explicit categorical strings (Codebook: 0=No, 1=Yes, 2=Mixed, 3=Includes Non-Binary, NaN=Unknown)",
+    "reason": "Eliminates the numeric -1 sentinel trap so accidental means or OLS regressions can never be silently corrupted."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "songwriter_male",
+    "nulls_before": 2,
+    "nulls_after": 0,
+    "method": "Converted to explicit categorical strings (Codebook: 0=No, 1=Yes, 2=Mixed, 3=Includes Non-Binary, NaN=Unknown)",
+    "reason": "Eliminates the numeric -1 sentinel trap so accidental means or OLS regressions can never be silently corrupted."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "artist_is_a_producer",
+    "nulls_before": 4,
+    "nulls_after": 0,
+    "method": "Converted to explicit categorical strings (Codebook: 0=No, 1=Yes, NaN=Unknown)",
+    "reason": "Eliminates the numeric -1 sentinel trap so accidental means or OLS regressions can never be silently corrupted."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "artist_is_only_producer",
+    "nulls_before": 4,
+    "nulls_after": 0,
+    "method": "Converted to explicit categorical strings (Codebook: 0=No, 1=Yes, NaN=Unknown)",
+    "reason": "Eliminates the numeric -1 sentinel trap so accidental means or OLS regressions can never be silently corrupted."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "lyrics",
+    "nulls_before": 35,
+    "nulls_after": 0,
+    "method": "Filled 24 instrumental tracks with 'Instrumental', remaining 11 -> 'Unknown'",
+    "reason": "24 missing rows are verified instrumental tracks (instrumental == 1) that genuinely have no lyrics."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "lyrical_topic",
+    "nulls_before": 26,
+    "nulls_after": 0,
+    "method": "Filled 24 instrumental tracks with 'Instrumental', remaining 2 -> 'Unknown'",
+    "reason": "24 missing rows are verified instrumental tracks (instrumental == 1) that genuinely have no lyrics."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "songwriters_w_o_interpolation_sample_credits",
+    "nulls_before": 1,
+    "nulls_after": 0,
+    "method": "Fill with 'None (interpolation/sample only)'",
+    "reason": "Single track (Shaggy's 'Angel') where all credited writers stem from sample/interpolation credits."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "label",
+    "nulls_before": 2,
+    "nulls_after": 0,
+    "method": "Fill with 'Unknown'",
+    "reason": "Only 2 tracks lack record label metadata."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "parent_label",
+    "nulls_before": 2,
+    "nulls_after": 0,
+    "method": "Fill with 'Unknown'",
+    "reason": "Only 2 tracks lack parent label metadata."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "u_s_artwork",
+    "nulls_before": 13,
+    "nulls_after": 0,
+    "method": "Fill with 'Cannot Locate'",
+    "reason": "Matches the dataset's native string convention for missing artwork."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "featured_artists",
+    "nulls_before": 988,
+    "nulls_after": 0,
+    "method": "Fill with 'None'",
+    "reason": "NaN means the song has no featured artist (83.9% of #1 hits)."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "talent_contestant",
+    "nulls_before": 1167,
+    "nulls_after": 0,
+    "method": "Fill with 'None'",
+    "reason": "NaN means the artist was not a TV talent-show contestant."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "double_a_side",
+    "nulls_before": 1165,
+    "nulls_after": 0,
+    "method": "Fill with 'None'",
+    "reason": "NaN means the single was not released as a double A-side."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "sound_effects",
+    "nulls_before": 1113,
+    "nulls_after": 0,
+    "method": "Fill with 'None'",
+    "reason": "NaN means no notable sound effects were logged."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "featured_in_a_then_contemporary_play",
+    "nulls_before": 1175,
+    "nulls_after": 0,
+    "method": "Fill with 'None'",
+    "reason": "NaN means not featured in a contemporary stage play."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "featured_in_a_then_contemporary_film",
+    "nulls_before": 1073,
+    "nulls_after": 0,
+    "method": "Fill with 'None'",
+    "reason": "NaN means not featured in a contemporary film."
+  },
+  {
+    "dataset": "billboard_no1_tidytuesday.csv",
+    "column": "featured_in_a_then_contemporary_t_v_show",
+    "nulls_before": 1152,
+    "nulls_after": 0,
+    "method": "Fill with 'None'",
+    "reason": "NaN means not featured in a contemporary TV show."
+  },
+  {
+    "dataset": "billboard_japan_yearend.csv",
+    "column": "(all 4 raw columns)",
+    "nulls_before": 0,
+    "nulls_after": 0,
+    "method": "0 raw NaNs; added Unicode/CJK-safe normalization keys + debut_year + is_returning_track",
+    "reason": "Preserves 100% of Japanese/CJK characters; 2009-2010 Top-50 structural gap will be handled via Top-50 sensitivity analysis."
+  }
+]
